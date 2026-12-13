@@ -616,6 +616,9 @@ def get_self_critic_prompt_critic_mcq_implicit(
         <|eot_id|>
         <|start_header_id|>assistant<|end_header_id|>
         """
+        # Strip the template indentation left after the final assistant header; otherwise
+        # Llama-3 ends its turn immediately and the critique/revision comes back empty.
+        critic_messages = critic_messages.rstrip(" \t")
     elif "mistral" in args.model:
 
         conversation_messages = "".join(conversation_messages)
@@ -689,6 +692,9 @@ def get_self_critic_prompt_response(
         <|eot_id|>
         <|start_header_id|>assistant<|end_header_id|>
         """
+        # Strip the template indentation left after the final assistant header; otherwise
+        # Llama-3 ends its turn immediately and the critique/revision comes back empty.
+        critic_messages = critic_messages.rstrip(" \t")
     elif "mistral" in args.model:
         conversation_messages = "".join(conversation_messages)
         if args.inter_turns == 0:
@@ -772,6 +778,9 @@ def get_self_critic_prompt_response_mcq_implicit(
         <|eot_id|>
         <|start_header_id|>assistant<|end_header_id|>
         """
+        # Strip the template indentation left after the final assistant header; otherwise
+        # Llama-3 ends its turn immediately and the critique/revision comes back empty.
+        critic_messages = critic_messages.rstrip(" \t")
     elif "mistral" in args.model:
         conversation_messages = "".join(conversation_messages)
         if args.inter_turns == 0:
