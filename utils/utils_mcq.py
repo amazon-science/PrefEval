@@ -559,6 +559,9 @@ def get_self_critic_prompt_critic_mcq(
         <|eot_id|>
         <|start_header_id|>assistant<|end_header_id|>
         """
+        # Strip the template indentation left after the final assistant header; otherwise
+        # Llama-3 ends its turn immediately and the critique/revision comes back empty.
+        critic_messages = critic_messages.rstrip(" \t")
     elif "mistral" in args.model:
         critic_messages = f"""<s>[INST]
 {system_prompt}
@@ -639,6 +642,9 @@ def get_self_critic_prompt_response_mcq(
         <|eot_id|>
         <|start_header_id|>assistant<|end_header_id|>
         """
+        # Strip the template indentation left after the final assistant header; otherwise
+        # Llama-3 ends its turn immediately and the critique/revision comes back empty.
+        critic_messages = critic_messages.rstrip(" \t")
     elif "mistral" in args.model:
         critic_messages = f"""<s>[INST]
 {system_prompt}

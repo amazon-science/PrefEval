@@ -4,8 +4,6 @@ import time
 import yaml
 import tiktoken
 from openai import OpenAI
-from google import genai
-from google.genai import types
 
 
 def count_tokens(text):
@@ -49,6 +47,16 @@ def generate_message(
     temperature=0,
     max_retries=10,
 ):
+    if model_type == "gemini":
+        # Imported here so that non-Gemini models do not need the google-genai package.
+        # Done before the retry loop so a missing package fails fast instead of retrying forever.
+        try:
+            from google import genai
+            from google.genai import types
+        except ImportError as e:
+            raise ImportError(
+                "Gemini models need the google-genai package: pip install google-genai"
+            ) from e
     retries = 0
     while retries < max_retries:
         try:
